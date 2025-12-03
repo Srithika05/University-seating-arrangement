@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Details Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #FFDAB9; /* Peach color */
+            color: #333;
+        }
+        form {
+            width: 60%;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        h3 {
+            margin-bottom: 10px;
+        }
+        label {
+            display: block;
+            margin-bottom: 10px;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        select {
+            width: calc(100% - 22px);
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background-color: #FF6347; /* Tomato color */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #FF4500; /* Orange Red color */
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+    <script>
+        function generateStudentFields() {
+            var numOfStudents = document.getElementById('num_of_students').value;
+            var studentDetailsDiv = document.getElementById('student_details');
+            studentDetailsDiv.innerHTML = '';
+            for (var i = 0; i < numOfStudents; i++) {
+                studentDetailsDiv.innerHTML += `
+                    <h3>Student ${i + 1}</h3>
+                    <label>Roll No: <input type="number" name="students[${i}][rollno]" required></label>
+                    <label>Year: 
+                        <select name="students[${i}][year]" required>
+                            <option value="">Select Year</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
+                    </label>
+                    <label>Name: <input type="text" name="students[${i}][name]" required></label>
+                    <label>Email: <input type="email" name="students[${i}][email]" required></label>
+                `;
+            }
+            studentDetailsDiv.classList.remove('hidden');
+        }
+    </script>
+</head>
+<body>
+    <form method="POST" action="studprocess.php">
+        <label>Number of Students: <input type="number" id="num_of_students" name="num_of_students" min="1" required></label>
+        <label>Branch Name: <input type="text" name="branch_name" required></label>
+        <button type="button" onclick="generateStudentFields()">Next</button>
+        <div id="student_details" class="hidden"></div>
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>

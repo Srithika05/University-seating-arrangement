@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Six Sections with Navigation</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: peachpuff; /* Background color peach */
+            font-family: Arial, sans-serif;
+        }
+        .head {
+            width: 100%;
+          
+            color: rgb(15, 61, 242);
+            text-align: center;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-gap: 20px;
+            width: 80%;
+            margin-top: 20px;
+        }
+        .section button {
+            width: 100%;
+            padding: 20px;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            background-color: #007BFF;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .section button:hover {
+            background-color: #0056b3;
+        }
+        #hidden-div {
+            display: none;
+            padding: 20px;
+            background-color: #007BFF;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            position: absolute;
+            top: 10%;
+            left: 50%;
+            transform: translate(-50%, -10%);
+        }
+    </style>
+</head>
+<body>
+    <div class="head"><h1>ADMIN PANEL</h1></div>
+    
+    <div class="container">
+        <div class="section">
+            <button onclick="window.location.href='stud.html'">STUDENT MANAGEMENT</button>
+        </div>
+        <div class="section">
+            <button onclick="window.location.href='schedule_exams_form.php'">EXAM MANAGEMENT</button>
+        </div>
+        <div class="section">
+            <button onclick="window.location.href='add_faculty.php'">FACULTY MANAGEMENT</button>
+        </div>
+        <div class="section">
+            <button onclick="window.location.href='add_room.php'">ROOM MANAGEMENT</button>
+        </div>
+        <div class="section">
+            <button onclick="window.location.href='faculty_password_register.php'">FACULTY PASSWORD REGISTER</button>
+        </div>
+        <div class="section">
+            <button onclick="window.location.href='student_password_register.php'">STUDENT PASSWORD REGISTER</button>
+        </div>
+    </div>
+
+</body>
+</html>
